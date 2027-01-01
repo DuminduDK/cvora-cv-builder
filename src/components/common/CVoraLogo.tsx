@@ -4,6 +4,7 @@ interface CVoraLogoProps {
   variant?: 'full' | 'icon';
   theme?: 'light' | 'dark';
   size?: 'sm' | 'md' | 'lg';
+  hideTextOnMobile?: boolean;
   className?: string;
 }
 
@@ -11,6 +12,7 @@ export const CVoraLogo: React.FC<CVoraLogoProps> = ({
   variant = 'full',
   theme = 'light',
   size = 'md',
+  hideTextOnMobile = false,
   className = '',
 }) => {
   const iconDims = size === 'sm' ? 28 : size === 'lg' ? 42 : 34;
@@ -67,7 +69,12 @@ export const CVoraLogo: React.FC<CVoraLogoProps> = ({
       </svg>
 
       {variant === 'full' && (
-        <span className={`font-bold tracking-tight leading-none ${textSize} ${wordColor}`} style={{ fontFamily: "'Plus Jakarta Sans', 'Inter', sans-serif" }}>
+        <span
+          className={`font-bold tracking-tight leading-none ${textSize} ${wordColor} ${
+            hideTextOnMobile ? 'hidden sm:inline' : ''
+          }`}
+          style={{ fontFamily: "'Plus Jakarta Sans', 'Inter', sans-serif" }}
+        >
           CV<span style={{ color: accentColor }}>ora</span>
         </span>
       )}

@@ -214,8 +214,7 @@ export const CVBuilderPage: React.FC = () => {
       <header className="no-print sticky top-0 z-40 bg-white border-b border-[#E2E8F0] px-3 sm:px-5 h-15 flex items-center justify-between gap-3">
         <div className="flex items-center gap-3 min-w-0">
           <Link to="/" className="shrink-0" title="Back to CVora Home">
-            <CVoraLogo size="sm" variant="icon" className="sm:hidden" />
-            <CVoraLogo size="sm" className="hidden sm:inline-flex" />
+            <CVoraLogo size="sm" hideTextOnMobile />
           </Link>
 
           <div className="hidden md:flex items-center gap-2 pl-3 border-l border-[#E2E8F0] min-w-0">
@@ -299,18 +298,23 @@ export const CVBuilderPage: React.FC = () => {
           <div className="hidden lg:flex items-center border border-[#E2E8F0] rounded-lg overflow-hidden">
             <button
               type="button"
-              onClick={() => setZoom((z) => Math.max(0.4, +(z - 0.08).toFixed(2)))}
+              onClick={() => setZoom((z) => Math.max(0.32, +(z - 0.08).toFixed(2)))}
               className="p-1.5 hover:bg-slate-100 text-[#14243A]"
               aria-label="Zoom out"
             >
               <ZoomOut className="w-3.5 h-3.5" />
             </button>
-            <span className="text-[11px] font-semibold px-2 text-[#64748B] select-none">
-              {Math.round(zoom * 100)}%
-            </span>
             <button
               type="button"
-              onClick={() => setZoom((z) => Math.min(1.15, +(z + 0.08).toFixed(2)))}
+              onClick={() => setZoom(0.68)}
+              className="text-[11px] font-semibold px-2 text-[#64748B] hover:text-[#14243A] select-none"
+              title="Reset zoom"
+            >
+              {Math.round(zoom * 100)}%
+            </button>
+            <button
+              type="button"
+              onClick={() => setZoom((z) => Math.min(1.2, +(z + 0.08).toFixed(2)))}
               className="p-1.5 hover:bg-slate-100 text-[#14243A]"
               aria-label="Zoom in"
             >
@@ -1649,6 +1653,36 @@ export const CVBuilderPage: React.FC = () => {
             mobileView === 'editor' ? 'hidden lg:block' : 'block'
           }`}
         >
+          {/* Mobile / Tablet Preview Zoom Controls */}
+          <div className="no-print lg:hidden sticky top-0 z-20 flex items-center justify-center py-2 px-4 bg-slate-200/90 backdrop-blur-sm border-b border-slate-300/60">
+            <div className="inline-flex items-center bg-white border border-[#E2E8F0] rounded-lg shadow-sm overflow-hidden">
+              <button
+                type="button"
+                onClick={() => setZoom((z) => Math.max(0.32, +(z - 0.08).toFixed(2)))}
+                className="p-2 hover:bg-slate-100 active:bg-slate-200 text-[#14243A]"
+                aria-label="Zoom out"
+              >
+                <ZoomOut className="w-4 h-4" />
+              </button>
+              <button
+                type="button"
+                onClick={() => setZoom(0.44)}
+                className="text-xs font-semibold px-3 py-1.5 text-[#14243A] border-x border-[#E2E8F0] min-w-[56px] text-center"
+                title="Fit to mobile width"
+              >
+                {Math.round(zoom * 100)}%
+              </button>
+              <button
+                type="button"
+                onClick={() => setZoom((z) => Math.min(1.2, +(z + 0.08).toFixed(2)))}
+                className="p-2 hover:bg-slate-100 active:bg-slate-200 text-[#14243A]"
+                aria-label="Zoom in"
+              >
+                <ZoomIn className="w-4 h-4" />
+              </button>
+            </div>
+          </div>
+
           <div className="min-h-full py-6 px-4 flex flex-col items-center">
             <div
               className="origin-top transition-transform duration-150 print:transform-none"
