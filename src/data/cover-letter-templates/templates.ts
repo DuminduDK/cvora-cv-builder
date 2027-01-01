@@ -1,0 +1,88 @@
+import type { CoverLetterTemplateMeta } from '../../types/template';
+
+export const COVER_LETTER_TEMPLATES: CoverLetterTemplateMeta[] = [
+  {
+    id: 'cl-classic-formal',
+    name: 'Classic Formal',
+    category: 'Classic Formal',
+    description: 'Traditional letter structure with refined serif headings and crisp horizontal divider.',
+    defaultColor: '#14243A',
+    defaultFont: 'Lora',
+    matchedCvTemplateId: 'classic-professional',
+    layoutStyle: 'classic',
+  },
+  {
+    id: 'cl-modern-professional',
+    name: 'Modern Professional',
+    category: 'Modern Professional',
+    description: 'Clean accented header bar paired with crisp modern sans-serif typography.',
+    defaultColor: '#2563EB',
+    defaultFont: 'Plus Jakarta Sans',
+    matchedCvTemplateId: 'modern-professional',
+    layoutStyle: 'modern-accent',
+  },
+  {
+    id: 'cl-minimalist',
+    name: 'Minimalist',
+    category: 'Minimalist',
+    description: 'Generous whitespace, crisp alignment, and restrained elegance for any industry.',
+    defaultColor: '#172033',
+    defaultFont: 'Inter',
+    matchedCvTemplateId: 'minimalist-clean',
+    layoutStyle: 'minimal',
+  },
+  {
+    id: 'cl-corporate',
+    name: 'Corporate Band',
+    category: 'Corporate',
+    description: 'Full-width navy letterhead banner designed to pair with Corporate Executive CVs.',
+    defaultColor: '#14243A',
+    defaultFont: 'Lato',
+    matchedCvTemplateId: 'corporate-executive',
+    layoutStyle: 'corporate-band',
+  },
+  {
+    id: 'cl-graduate',
+    name: 'Graduate',
+    category: 'Graduate',
+    description: 'Approachable left-sidebar contact column with clean, optimistic body typography.',
+    defaultColor: '#2563EB',
+    defaultFont: 'DM Sans',
+    matchedCvTemplateId: 'graduate-launch',
+    layoutStyle: 'sidebar',
+  },
+  {
+    id: 'cl-creative',
+    name: 'Creative',
+    category: 'Creative',
+    description: 'Modern asymmetric accent rail and bold name treatment for creative portfolios.',
+    defaultColor: '#4F46E5',
+    defaultFont: 'Plus Jakarta Sans',
+    matchedCvTemplateId: 'creative-studio',
+    layoutStyle: 'creative-split',
+  },
+  {
+    id: 'cl-executive',
+    name: 'Executive',
+    category: 'Executive',
+    description: 'Centered authoritative letterhead with double-rule divider and classical serif body.',
+    defaultColor: '#1E3A5F',
+    defaultFont: 'Merriweather',
+    matchedCvTemplateId: 'management-leader',
+    layoutStyle: 'executive-serif',
+  },
+  {
+    id: 'cl-international',
+    name: 'International',
+    category: 'International',
+    description: 'Clean cross-border format suited for global employers with international contact details.',
+    defaultColor: '#14243A',
+    defaultFont: 'Inter',
+    matchedCvTemplateId: 'international-global',
+    layoutStyle: 'international-clean',
+  },
+];
+
+export function getCoverLetterTemplateById(id: string): CoverLetterTemplateMeta {
+  return COVER_LETTER_TEMPLATES.find((t) => t.id === id) || COVER_LETTER_TEMPLATES[0];
+}

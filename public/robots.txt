@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /create-cv?*
+Disallow: /preview/
+
+Sitemap: https://freecvsite.cv/sitemap.xml

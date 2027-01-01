@@ -1,0 +1,154 @@
+@import "tailwindcss";
+
+:root {
+  --cvora-navy: #14243A;
+  --cvora-blue: #2563EB;
+  --cvora-blue-light: #60A5FA;
+  --cvora-bg: #F8FAFC;
+  --cvora-white: #FFFFFF;
+  --cvora-text: #172033;
+  --cvora-text-secondary: #64748B;
+  --cvora-border: #E2E8F0;
+  --cvora-success: #16A34A;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+
+  body {
+    background-color: var(--cvora-bg);
+    color: var(--cvora-text);
+  }
+
+  /* Accessible text highlight contrast on light and dark surfaces */
+  ::selection {
+    background-color: #BFDBFE;
+    color: #0F172A;
+  }
+
+  footer ::selection,
+  .cvora-dark ::selection,
+  .cv-dark-surface ::selection,
+  [class*="bg-[#14243A]"] ::selection,
+  [class*="bg-[#14243A]"]::selection {
+    background-color: #2563EB;
+    color: #FFFFFF;
+  }
+}
+
+/* Custom subtle scrollbars */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 999px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #94A3B8;
+}
+
+/* CV Document page base */
+.cv-paper {
+  background: #ffffff;
+  color: #172033;
+  box-shadow: 0 12px 36px rgba(20, 36, 58, 0.12), 0 2px 6px rgba(20, 36, 58, 0.06);
+  position: relative;
+  box-sizing: border-box;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+}
+
+.cv-paper-a4 {
+  width: 210mm;
+  min-height: 297mm;
+}
+
+.cv-paper-letter {
+  width: 215.9mm;
+  min-height: 279.4mm;
+}
+
+/* Page break rules for print / multi-page */
+.cv-avoid-break {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.cv-section-block {
+  break-inside: avoid-page;
+  page-break-inside: auto;
+}
+
+/* Toast slide-in animation */
+@keyframes slideUpFade {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-toast {
+  animation: slideUpFade 0.2s ease-out forwards;
+}
+
+/* Print Styles — Crisp Multi-Page Vector Output */
+@media print {
+  @page {
+    margin: 0;
+    size: auto;
+  }
+
+  html, body {
+    background: #ffffff !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only-container {
+    display: block !important;
+    position: static !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    overflow: visible !important;
+    transform: none !important;
+  }
+
+  .cv-paper {
+    box-shadow: none !important;
+    margin: 0 auto !important;
+    border: none !important;
+    width: 100% !important;
+    min-height: auto !important;
+  }
+
+  .cv-paper-a4 {
+    width: 210mm !important;
+  }
+
+  .cv-paper-letter {
+    width: 215.9mm !important;
+  }
+}
