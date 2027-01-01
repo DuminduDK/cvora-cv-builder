@@ -79,15 +79,26 @@ export const ContactPage: React.FC = () => {
         }),
       });
 
-      if (res.ok) {
+      const contentType = res.headers.get('content-type') || '';
+      const isJson = contentType.includes('application/json');
+      const data = isJson ? ((await res.json()) as { ok?: boolean; error?: string; details?: string }) : null;
+
+      if (res.ok && isJson && data?.ok) {
         setStatus('sent');
+      } else if (data?.error) {
+        setStatus('fallback');
+        setErrorMsg(
+          data.details ? `${data.error} (${data.details})` : data.error
+        );
       } else {
         setStatus('fallback');
-        setErrorMsg('Our email API endpoint is not active in this environment yet. You can send directly via your email app below.');
+        setErrorMsg(
+          `Contact endpoint returned HTTP ${res.status}. If you just added RESEND_API_KEY in Netlify, please trigger a new deploy so the function picks it up.`
+        );
       }
     } catch {
       setStatus('fallback');
-      setErrorMsg('Could not reach the contact email endpoint from this environment. You can send directly via your email app below.');
+      setErrorMsg('Could not reach the contact email endpoint. You can send directly via your email app below.');
     } finally {
       setSending(false);
     }
