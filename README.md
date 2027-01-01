@@ -59,9 +59,3 @@ npm run preview
 │   └── utils/               # ATS checklist, country labels, i18n
 └── README.md
 ```
-
----
-
-## Credits
-
-Developed by **[Web Mindr](https://webmindr.com)**.
